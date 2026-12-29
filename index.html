@@ -61,7 +61,7 @@ nav{padding-top:10px;padding-bottom:10px}nav div{align-items:center}nav div .in{
 <fieldset hidden><legend tabindex="-1">Бүгд зөв үү?</legend><p>Бичсэнээ шалгаад, засах зүйл байвал буцаарай.</p><label class="l" for="phone">Таны утас</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="Захиалга тулгахад хэрэгтэй"><label class="ok" for="adult"><input type="checkbox" id="adult"><span>Би 18 нас хүрсэн. Түүхийг минь дуу хийхэд ашиглахыг (Google-ийн AI-аар боловсруулна) зөвшөөрнө.</span></label></fieldset>
 <p class="err" id="err" role="alert"></p><div class="act"><button class="btn b" type="button" id="back">Буцах</button><button class="btn" id="next">Үргэлжлүүлэх</button></div></form>
 <aside class="card"><h3 id="to">Хэнд: …</h3><dl id="sum"></dl></aside></div></section>
-<section class="band how" id="yaj"><h2>Гурван хэсэгтэй</h2><ol><li><h3>Та бичнэ</h3><p>Богино таван алхам. Дууны үг зохиох шаардлагагүй, яриагаараа бичихэд болно.</p></li><li><h3>AI дуу болгоно</h3><p>Таны түүхээр үг бичиж, сонгосон хөгжим, хоолойгоор тань дуу хийнэ. Нэг минут орчим хүлээнэ.</p></li><li><h3>Сонсоод шийднэ</h3><p>Эхний 40 секундийг үнэгүй сонсоно. Таалагдвал дансаар төлөөд бүтнээр нь авна.</p></li></ol></section>
+<section class="band how" id="yaj"><h2>Гурван хэсэгтэй</h2><ol><li><h3>Та бичнэ</h3><p>Богино таван алхам. Дууны үг зохиох шаардлагагүй, яриагаараа бичихэд болно.</p></li><li><h3>AI дуу болгоно</h3><p>Таны түүхээр үг бичиж, сонгосон хөгжим, хоолойгоор тань дуу хийнэ. Нэг минут орчим хүлээнэ.</p></li><li><h3>Сонсоод шийднэ</h3><p>Оргил 40 секундийг үнэгүй сонсоно. Таалагдвал дансаар төлөөд бүтнээр нь авна.</p></li></ol></section>
 <section class="band faq" id="asuult"><h2>Асуулт, хариулт</h2><div>
 <details open><summary>Дууг хүн дуулдаг уу?</summary><p>Үгүй. Үг, аялгуу, хоолойг AI хийнэ. Тиймээс төлөхөөсөө өмнө сонсож шалгана.</p></details>
 <details><summary>Нэрийг нь буруу дуудвал яах вэ?</summary><p>Асуулгад дуудлагыг нь үеэр нь бичиж өгнө үү. Буруу сонсогдвол төлөхөөсөө өмнө бидэнд хэлээрэй.</p></details>
@@ -92,7 +92,7 @@ if(location.hash!=='#duu-'+id)return;
 const v1=d.versions['1']||{status:'failed'},v2=d.versions['2'],sig=JSON.stringify([id,d.paid,v1.status,v2&&v2.status]);
 if(sig!==last){last=sig;const L=el('div'),R=el('div','pay');L.append(el('h3','',d.title));
 const part=(v,x,n)=>{if(x.status==='working'){const w=el('div','wait');w.append(el('i'));L.append(el('p','',n+' бүтэж байна. Нэг минут орчим болно, хуудсаа хаасан ч дуу үлдэнэ.'),w)}
-else if(x.status==='ready'){L.append(el('p','',d.paid?n:'Эхний 40 секунд'));const a=el('audio');a.controls=true;a.preload='metadata';a.src=x.url||x.preview;L.append(a);if(x.download){const k=el('a','btn','Татаж авах');k.href=x.download;L.append(k)}}
+else if(x.status==='ready'){L.append(el('p','',d.paid?n:'Дууны оргил хэсэг, 40 секунд'));const a=el('audio');a.controls=true;a.preload='metadata';a.src=x.url||x.preview;L.append(a);if(x.download){const k=el('a','btn','Татаж авах');k.href=x.download;L.append(k)}}
 else{const k=el('button','btn','Дахин оролдох');k.onclick=async()=>{k.disabled=true;try{await call({action:'make',id,version:v})}catch(y){k.replaceWith(el('p','err',say(y)));return}show(id)};L.append(el('p','','Дуу хийхэд алдаа гарлаа.'),k)}};
 part(1,v1,d.paid?'Нэгдүгээр хувилбар':'Дуу');if(d.paid&&v2)part(2,v2,'Хоёрдугаар хувилбар');
 L.append(el('p','ly',d.lyrics.replace(/\[(\w+)[^\]]*\]/g,(m,k)=>({Verse:'Бадаг',Chorus:'Дахилт',Bridge:'Гүүр'})[k]||'')));
