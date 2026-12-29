@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><title>Эгшиглэн AI</title>
+<meta name="description" content="Захиалгат дууны вэбсайт. Хүн хайртай хүнийхээ нэр, дурсамж, дуртай хөгжмийг 5 алхамт асуулгад бөглөж, захиалгаа шалгана. Ягаан дэвсгэртэй, улаан дугтуй, пянзны зурагтай. Custom song gift website with a questionnaire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Montserrat+Alternates:wght@700&display=swap">
+<style>
+:root{--pink:#ffc4d3;--wine:#43102b;--red:#d9263c;--sun:#ffd257;--w:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--pink);color:var(--wine);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Montserrat Alternates","Golos Text",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(36px,6vw,76px) max(16px,calc((100vw - 1180px)/2),5vw)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(16px,calc((100vw - 1180px)/2),5vw)}
+nav div{display:flex;gap:22px}nav div a{text-decoration:none;padding:10px 0}.logo{font-size:21px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-top:16px}
+.hero p{margin:18px 0 26px;font-size:18px}.hero svg{width:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:2px solid var(--red);border-radius:99px;background:var(--red);color:#fff;font:600 17px "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b81a2f}.btn.b{background:none;color:var(--wine);border-color:var(--wine)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.how{background:var(--red);color:#fff}.how ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.how li{border-top:2px solid #fff;padding-top:16px}.how h3{margin-bottom:8px}
+.quiz{background:var(--w)}.q{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:28px;align-items:start}
+.bar{display:flex;gap:6px;margin-bottom:12px}.bar i{flex:1;height:7px;border-radius:9px;background:var(--pink)}.bar i.on{background:var(--red)}
+fieldset{border:0;padding:0;margin:0}fieldset[hidden]{display:none}legend{padding:0;margin:8px 0 6px;font:700 25px/1.2 "Montserrat Alternates",sans-serif}
+.l{display:block;font-weight:600;margin:20px 0 8px}.hint{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid var(--wine);border-radius:99px}
+.chips input:checked+span{background:var(--wine);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+input[type=text],input[type=tel],textarea{width:100%;font:16px/1.5 "Golos Text",sans-serif;color:inherit;border:2px solid var(--wine);border-radius:14px;padding:12px 14px;background:#fff}textarea{min-height:120px;resize:vertical}
+::placeholder{color:#7d5a6b;opacity:1}
+.act{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.err{color:#b0142a;font-weight:600;min-height:26px;margin-top:12px}
+.card{background:var(--sun);border-radius:6px;padding:24px;position:sticky;top:20px}.card h3{padding-bottom:14px;border-bottom:2px solid var(--wine);overflow-wrap:anywhere}
+dl{margin:0}dl div{padding:9px 0;border-bottom:1px solid #43102b55}dt{font-size:14px}dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.done{background:var(--pink);border-radius:18px;padding:20px;margin-top:20px}.ver{display:flex;align-items:center;gap:14px;margin-top:14px}.ver b{width:46px;height:46px;border-radius:50%;background:var(--wine);display:grid;place-items:center;flex:none}.ver i{flex:1;height:6px;border-radius:9px;background:#43102b44}
+.ok{display:flex;gap:12px;margin-top:20px;align-items:flex-start}.ok input{width:24px;height:24px;flex:none;accent-color:var(--red)}
+.order{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}.order[hidden],.q[hidden]{display:none}.order audio{width:100%;margin:10px 0}.ly{white-space:pre-line;margin-top:18px}.pay{background:var(--sun);border-radius:6px;padding:24px;display:grid;gap:12px}.pay b.big{font:700 30px "Montserrat Alternates",sans-serif}.wait{height:8px;border-radius:9px;background:var(--pink);overflow:hidden;margin:16px 0}.wait i{display:block;height:100%;width:35%;background:var(--red);border-radius:9px;animation:w 1.8s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(186%)}}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px}details{border-top:2px solid var(--wine)}details:last-child{border-bottom:2px solid var(--wine)}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}details p{padding-bottom:18px}
+footer{background:var(--wine);color:#fff;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:15px}
+@media(max-width:760px){.hero,.q,.order,.faq,.how ol{grid-template-columns:minmax(0,1fr)}.how ol{gap:22px}nav div a:first-child{display:none}.card{position:static}.hero{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait i{animation:none;width:100%}}
+</style></head><body>
+<nav><a class="logo" href="#top">Эгшиглэн AI</a><div><a href="#yaj">Яаж хийдэг вэ</a><a href="#asuult">Асуулт</a></div></nav>
+<header class="band hero" id="top"><div><h1>Захидлаа дуугаар илгээгээрэй</h1><p>Хүнийхээ нэр, хамтдаа өнгөрүүлсэн нэг өдрөө бичээрэй. Бид түүнийг тань монгол дуу болгоно.</p><a class="btn" href="#zahialga">Захидлаа эхлүүлэх</a></div>
+<svg viewBox="0 0 600 500" role="img" aria-label="Улаан дугтуйнаас гарч буй пянз"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed4356"/><stop offset="1" stop-color="#cf2039"/></linearGradient><clipPath id="c"><path d="M0 0H600V305L300 420 0 305Z"/></clipPath></defs>
+<circle cx="310" cy="250" r="240" fill="#ffdbe4"/><ellipse cx="310" cy="462" rx="235" ry="18" fill="#e998ae"/>
+<path d="M80 240 300 95 520 240Z" fill="#9d1430"/>
+<g clip-path="url(#c)"><circle cx="318" cy="205" r="168" fill="#2c0a1d"/><g fill="none" stroke="#6b2f4c" stroke-width="2"><circle cx="318" cy="205" r="152"/><circle cx="318" cy="205" r="136"/><circle cx="318" cy="205" r="120"/><circle cx="318" cy="205" r="104"/><circle cx="318" cy="205" r="88"/></g><path d="M318 205 205 82A168 168 0 0 1 262 47Z" fill="#fff" opacity=".17"/><circle cx="318" cy="205" r="66" fill="#ffd257"/><path d="M318 205 365 158A66 66 0 0 1 365 252Z" fill="#f0b52f"/><text id="disc" x="318" y="183" text-anchor="middle" font-family="Montserrat Alternates,sans-serif" font-weight="700" font-size="20" fill="#43102b">Номинд</text><circle cx="318" cy="205" r="8" fill="#ffdbe4"/></g>
+<path d="M80 240 300 372 520 240V440Q520 456 504 456H96Q80 456 80 440Z" fill="url(#g)"/><path d="M84 450 270 354 300 372 330 354 516 450Q512 456 504 456H96Q88 456 84 450Z" fill="#b2182f"/><path d="M80 240 300 372 520 240" fill="none" stroke="#ff8493" stroke-width="3"/>
+<path d="M300 398c-9-17-36-10-30 11 4 13 19 21 30 31 11-10 26-18 30-31 6-21-21-28-30-11Z" fill="#ffd257"/></svg></header>
+<section class="band how" id="yaj"><h2>Гурван хэсэгтэй</h2><ol><li><h3>Та бичнэ</h3><p>Богино таван алхам. Дууны үг зохиох шаардлагагүй, яриагаараа бичихэд болно.</p></li><li><h3>AI дуу болгоно</h3><p>Таны түүхээр үг бичиж, сонгосон хөгжим, хоолойгоор тань дуу хийнэ. Нэг минут орчим хүлээнэ.</p></li><li><h3>Сонсоод шийднэ</h3><p>Эхний 40 секундийг үнэгүй сонсоно. Таалагдвал дансаар төлөөд бүтнээр нь авна.</p></li></ol></section>
+<section class="band quiz" id="zahialga"><h2 id="qh">Захидлаа бичье</h2><div class="order" id="order" hidden></div><div class="q" id="qz"><form id="f" novalidate><div class="bar" aria-hidden="true"></div><p class="hint" id="n" aria-live="polite"></p>
+<fieldset><legend tabindex="-1">Хэнд илгээх вэ?</legend><div class="chips" data-n="who"></div><label class="l" for="name">Нэр эсвэл өхөөрдөл</label><input type="text" id="name" maxlength="40" placeholder="Номин"><label class="l" for="say">Яаж дууддаг вэ? <span class="hint">(заавал биш)</span></label><input type="text" id="say" maxlength="60" placeholder="Но-мин, эхний үеийг тод"></fieldset>
+<fieldset hidden><legend tabindex="-1">Ямар учраар?</legend><div class="chips" data-n="why"></div></fieldset>
+<fieldset hidden><legend tabindex="-1">Нэг өдрөө яриад өгөөч</legend><p class="hint">Хаана байсан, юу болсон, тэр хүн юу гэж хэлсэн бэ?</p><label class="l" for="story">Дурсамж</label><textarea id="story" maxlength="1200" placeholder="Анхны цас орсон өдөр автобусаа алдаад, гэр хүртлээ хамт алхсан."></textarea><label class="l" for="word">Дуунд заавал оруулах үг <span class="hint">(заавал биш)</span></label><input type="text" id="word" maxlength="120" placeholder="Чамтай алхахад зам богинохон"></fieldset>
+<fieldset hidden><legend tabindex="-1">Ямар сонсогдох вэ?</legend><span class="l">Хөгжим</span><div class="chips" data-n="style"></div><span class="l">Хоолой</span><div class="chips" data-n="voice"></div><span class="l">Хэмнэл</span><div class="chips" data-n="tempo"></div></fieldset>
+<fieldset hidden><legend tabindex="-1">Бүгд зөв үү?</legend><p>Захидлаа шалгаад, засах зүйл байвал буцаарай.</p><label class="l" for="phone">Таны утас</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="Захиалга тулгахад хэрэгтэй"><label class="ok" for="adult"><input type="checkbox" id="adult"><span>Би 18 нас хүрсэн. Түүхийг минь дуу хийхэд ашиглахыг (Google-ийн AI-аар боловсруулна) зөвшөөрнө.</span></label></fieldset>
+<p class="err" id="err" role="alert"></p><div class="act"><button class="btn b" type="button" id="back">Буцах</button><button class="btn" id="next">Үргэлжлүүлэх</button></div></form>
+<aside class="card"><h3 id="to">Хэнд: …</h3><dl id="sum"></dl></aside></div></section>
+<section class="band faq" id="asuult"><h2>Асуулт, хариулт</h2><div>
+<details open><summary>Дууг хүн дуулдаг уу?</summary><p>Үгүй. Үг, аялгуу, хоолойг AI хийнэ. Тиймээс төлөхөөсөө өмнө сонсож шалгана.</p></details>
+<details><summary>Нэрийг нь буруу дуудвал яах вэ?</summary><p>Асуулгад дуудлагыг нь үеэр нь бичиж өгнө үү. Буруу сонсогдвол төлөхөөсөө өмнө бидэнд хэлээрэй.</p></details>
+<details><summary>Алдартай дуучны хоолойгоор хийж болох уу?</summary><p>Болохгүй. Бодит дуучны хоолой, бусдын дууны үгийг ашиглахгүй.</p></details>
+<details><summary>Үнэ нь хэд вэ?</summary><p id="fp">Үнийг удахгүй зарлана.</p></details><details><summary>Миний бичсэн түүх хаана хадгалагдах вэ?</summary><p>Түүхийг тань дуу хийхэд Google-ийн AI үйлчилгээ рүү илгээнэ. Утсыг тань зөвхөн захиалга тулгахад ашиглана. Мэдээллээ устгуулах бол бидэнд хэлээрэй.</p></details></div></section>
+<footer class="band"><span class="logo">Эгшиглэн AI</span><span id="fc"></span></footer>
+<script>{
+const $=i=>document.getElementById(i),O={who:['Хань, хайртай хүн','Ээж','Аав','Хүүхэд','Найз','Ах, эгч, дүү','Эмээ, өвөө','Өөртөө'],why:['Хайртай учраас','Төрсөн өдөр','Ойн баяр','Хурим','Шинэ жил, Цагаан сар','Баярлалаа гэж хэлэх','Уучлалт гуйх','Дурсгал','Зүгээр л'],style:['Гитартай намуухан','Поп','Рок','Соул','Хип хоп','Морин хууртай'],voice:['Эмэгтэй','Эрэгтэй','Хоёулаа'],tempo:['Удаан','Дунд','Хөгжилтэй, хурдан']};
+const T={who:'Холбоо',say:'Дуудлага',why:'Шалтгаан',story:'Дурсамж',word:'Заавал орох үг',style:'Хөгжим',voice:'Хоолой',tempo:'Хэмнэл'},F=[...document.querySelectorAll('fieldset')],txt=['name','say','story','word','phone'];
+const API='https://wetmwiclomhicugoggkd.supabase.co/functions/v1/song';let s={step:0},cfg={},busy=false,timer=0;
+const call=async b=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'server'}));if(!r.ok)throw new Error(j.error||'server');return j};
+const MSG={closed:'Сайт удахгүй нээгдэнэ. Түр хүлээгээрэй.',limit:'Өнөөдрийн захиалга дүүрсэн байна. Маргааш дахин оролдоорой.',answers:'Мэдээлэл дутуу байна. Утас 8 оронтой эсэхийг шалгаарай.',not_found:'Энэ захиалга олдсонгүй.'},say=e=>MSG[e.message]||'Алдаа гарлаа. Түр хүлээгээд дахин оролдоорой.';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+document.querySelectorAll('.chips').forEach(c=>{const n=c.dataset.n;c.setAttribute('role','radiogroup');c.innerHTML=O[n].map((o,i)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${o}"><span>${o}</span></label>`).join('')});
+document.querySelector('.bar').innerHTML=F.map(()=>'<i></i>').join('');
+const draw=()=>{F.forEach((f,i)=>f.hidden=i!==s.step);document.querySelectorAll('.bar i').forEach((b,i)=>b.className=i<=s.step?'on':'');$('n').textContent=`${F.length} алхмын ${s.step+1}`;$('back').hidden=!s.step;$('back').style.display=s.step?'':'none';$('next').textContent=s.step===4?'Дуугаа хийлгэх':'Үргэлжлүүлэх';$('next').disabled=busy;
+$('to').textContent='Хэнд: '+(s.name||'…');$('disc').textContent=s.name?(s.name.length>9?s.name.slice(0,8)+'…':s.name):'Номинд';$('sum').replaceChildren(...Object.keys(T).filter(k=>s[k]).map(k=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=T[k];b.textContent=s[k];d.append(a,b);return d}))};
+const need=()=>[[!s.who&&'Хэнд илгээхээ сонгоорой.',!s.name?.trim()&&'Нэрийг нь бичээрэй.'],[!s.why&&'Шалтгаанаа сонгоорой.'],[(s.story||'').trim().length<15&&'Дурсамжаа нэг өгүүлбэр ч болов бичээрэй.'],[!s.style&&'Хөгжмөө сонгоорой.',!s.voice&&'Хоолойгоо сонгоорой.',!s.tempo&&'Хэмнэлээ сонгоорой.'],[(s.phone||'').replace(/\D/g,'').length!==8&&'Утасны 8 оронтой дугаараа бичээрэй.',!s.adult&&'Үргэлжлүүлэхийн тулд зөвшөөрлөө тэмдэглээрэй.']][s.step].find(Boolean)||'';
+const go=n=>{s.step=n;$('err').textContent='';draw();F[n].querySelector('legend').focus({preventScroll:true});$('zahialga').scrollIntoView()};
+$('f').addEventListener('input',e=>{const t=e.target;s[t.type==='radio'?t.name:t.id]=t.type==='checkbox'?t.checked:t.value;$('err').textContent='';draw()});
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const m=need();$('err').textContent=m;if(m)return;if(s.step<4)return go(s.step+1);
+busy=true;draw();$('next').textContent='Үгийг нь бичиж байна…';try{const{phone,adult,step,...answers}=s;const r=await call({action:'start',answers,phone,adult,code:sessionStorage.getItem('eg:code')||undefined});location.hash='duu-'+r.id}catch(x){$('err').textContent=say(x)}busy=false;draw()});
+$('back').addEventListener('click',()=>go(s.step-1));
+let last='';
+const show=async id=>{clearTimeout(timer);$('qz').hidden=true;$('order').hidden=false;$('qh').textContent='Таны дуу';let d;
+try{d=await call({action:'status',id})}catch(x){if(!last)$('order').replaceChildren(el('p','',say(x)),again());timer=setTimeout(()=>show(id),x.message==='not_found'?1e9:15000);return}
+if(location.hash!=='#duu-'+id)return;
+const v1=d.versions['1']||{status:'failed'},v2=d.versions['2'],sig=JSON.stringify([id,d.paid,v1.status,v2&&v2.status]);
+if(sig!==last){last=sig;const L=el('div'),R=el('div','pay');L.append(el('h3','',d.title));
+const part=(v,x,n)=>{if(x.status==='working'){const w=el('div','wait');w.append(el('i'));L.append(el('p','',n+' бүтэж байна. Нэг минут орчим болно, хуудсаа хаасан ч дуу үлдэнэ.'),w)}
+else if(x.status==='ready'){L.append(el('p','',d.paid?n:'Эхний 40 секунд'));const a=el('audio');a.controls=true;a.preload='metadata';a.src=x.url||x.preview;L.append(a);if(x.download){const k=el('a','btn','Татаж авах');k.href=x.download;L.append(k)}}
+else{const k=el('button','btn','Дахин оролдох');k.onclick=async()=>{k.disabled=true;try{await call({action:'make',id,version:v})}catch(y){k.replaceWith(el('p','err',say(y)));return}show(id)};L.append(el('p','','Дуу хийхэд алдаа гарлаа.'),k)}};
+part(1,v1,d.paid?'Нэгдүгээр хувилбар':'Дуу');if(d.paid&&v2)part(2,v2,'Хоёрдугаар хувилбар');
+L.append(el('p','ly',d.lyrics.replace(/\[(\w+)[^\]]*\]/g,(m,k)=>({Verse:'Бадаг',Chorus:'Дахилт',Bridge:'Гүүр'})[k]||'')));
+if(d.paid){R.append(el('h3','','Төлбөр орсон, баярлалаа'),el('p','','Дуугаа татаж аваад төхөөрөмждөө хадгалаарай.'));if(!v2){const k=el('button','btn','Өөр хувилбар үнэгүй хийлгэх');k.onclick=async()=>{k.disabled=true;try{await call({action:'make',id,version:2})}catch(y){k.replaceWith(el('p','err',say(y)));return}show(id)};R.append(k)}}
+else{R.append(el('h3','','Бүтэн дуугаа авах'),el('b','big',cfg.price||'Үнэ удахгүй'));if(cfg.bank){R.append(el('p','','Шилжүүлэх данс:'),el('b','',cfg.bank))}R.append(el('p','','Гүйлгээний утга:'),el('b','big','EG'+d.order),el('p','hint','Утгыг заавал бичээрэй. Бид төлбөрийг шалгасны дараа бүтэн дуу энэ хуудсан дээр нээгдэнэ.'))}
+if(cfg.contact)R.append(el('p','hint','Асуух зүйл байвал: '+cfg.contact));
+const c=el('button','btn b','Энэ хуудасны холбоос хуулах');c.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>c.textContent='Хуулсан',()=>{c.textContent=location.href});R.append(c,again());$('order').replaceChildren(L,R)}
+const wk=[v1,v2].some(x=>x&&x.status==='working');timer=setTimeout(()=>show(id),wk?6000:d.paid?3600000:30000)};
+const again=()=>{const b=el('button','btn b','Шинэ дуу хийх');b.onclick=()=>{location.hash='zahialga'};return b};
+const route=()=>{const m=location.hash.match(/^#duu-([0-9a-f-]{36})$/);if(m){last='';show(m[1]);$('zahialga').scrollIntoView();try{localStorage.setItem('eg:last',m[1])}catch{}}else if(!$('order').hidden){clearTimeout(timer);$('order').hidden=true;$('qz').hidden=false;$('qh').textContent='Захидлаа бичье';s={step:0};txt.forEach(k=>$(k).value='');$('f').reset();draw()}};
+addEventListener('hashchange',route);draw();
+call({action:'config'}).then(c=>{cfg=c;if(c.price)$('fp').textContent='Нэг дуу '+c.price+'. Сонсоод дараа нь төлнө.';$('fc').textContent=c.contact||'';if(!c.open&&!sessionStorage.getItem('eg:code'))$('err').textContent=MSG.closed}).catch(()=>{}).finally(route);
+}</script></body></html>
