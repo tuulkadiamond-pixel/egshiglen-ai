@@ -13,22 +13,34 @@ w.onmessage=({data:m})=>{const p=P.get(m.id);P.delete(m.id);if(!m.success)return
 const ask=(type,data,t)=>bad?Promise.reject(bad):new Promise((y,x)=>{const id=n++;P.set(id,[y,x]);w.postMessage({id,command:{type,data}},t||[])});
 return{init:async()=>{const d=await ask('init',{numberOfChannels:2,sampleRate:SR,bitrate:BR});ctx=d.ctx;ext=new Uint8Array(d.extradata)},encode:(b,ts)=>{ask('encode',{ctx,audioData:b,timestamp:ts},[b]).catch(()=>{})},flush:()=>ask('flush',{ctx}),close:()=>w.terminate(),size:()=>P.size,ok:()=>{if(bad)throw bad}}};
 const lines=(x,t,w)=>{const L=[];let c='';for(const k of t.split(/\s+/)){const n=c?c+' '+k:k;if(c&&x.measureText(n).width>w){L.push(c);c=k}else c=n}return L.concat(c)};
-const poster=async(title,word)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=new Image;im.src='/img/robot.jpg';const ic=new Image;ic.src='/icon.svg';
+/* хүний өөрийн зураг: босоо бол дэлгэц дүүрэн, хэвтээ бол бүтнээрээ, ард нь бүдгэрсэн нь */
+const fonts=()=>Promise.all(['Өүэ','A'].map(s=>document.fonts.load('700 90px Geologica',s).catch(()=>{})));
+const own=async(ph,title,word)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),iw=ph.width,ih=ph.height,ic=new Image;ic.src='/icon.svg';await Promise.all([ic.decode().catch(()=>{}),fonts()]);
+const cov=(g,a,b)=>{const s=Math.max(a/iw,b/ih);g.drawImage(ph,(a-iw*s)/2,(b-ih*s)*.4,iw*s,ih*s)};
+if(ih/iw>=1.3)cov(x,W,H);else{let s=document.createElement('canvas');s.width=18;s.height=32;cov(s.getContext('2d'),18,32);for(const n of[4,16]){const q=document.createElement('canvas');q.width=18*n;q.height=32*n;const g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s,0,0,q.width,q.height);s=q}x.imageSmoothingQuality='high';x.drawImage(s,0,0,W,H);x.fillStyle='#0003';x.fillRect(0,0,W,H);const h=W*ih/iw;x.drawImage(ph,0,Math.max(300,(1330-h)/2+100),W,h)}
+let g=x.createLinearGradient(0,0,0,340);g.addColorStop(0,'#1a0710b0');g.addColorStop(1,'#1a071000');x.fillStyle=g;x.fillRect(0,0,W,340);g=x.createLinearGradient(0,H-820,0,H);g.addColorStop(0,'#1a071000');g.addColorStop(.5,'#1a0710c0');g.addColorStop(1,'#1a0710f0');x.fillStyle=g;x.fillRect(0,H-820,W,820);
+x.fillStyle='#fff';if(ic.naturalWidth)x.drawImage(ic,72,120,64,64);x.font='700 36px Geologica,sans-serif';x.fillText('EGSHIGLEN SOUND',154,165);x.font='700 34px Geologica,sans-serif';x.fillText('egshiglensound.com',72,H-120);
+const fit=(s,z,min,n)=>{let L;for(;;z-=4){x.font=`700 ${z}px Geologica,sans-serif`;L=lines(x,s,W-144);if(z<=min||L.length<=n&&!L.some(k=>x.measureText(k).width>W-144))return[z,L]}};
+const[q,M]=fit(word?'«'+word+'»':'Зөвхөн чамд зориулсан дуу',54,34,3);let y=H-225-(M.length-1)*q*1.25;const[z,L]=fit(title,112,50,2);x.font=`700 ${q}px Geologica,sans-serif`;x.fillStyle='#ffd9a8';M.forEach((s,i)=>x.fillText(s,72,y+i*q*1.25,W-144));
+y-=q+40+(L.length-1)*z*1.1;x.font=`700 ${z}px Geologica,sans-serif`;x.fillStyle='#fff';L.forEach((s,i)=>x.fillText(s,72,y+i*z*1.1,W-144));return c};
+/* том зургийг жижигрүүлж уншина; зураг төхөөрөмжөөс гарахгүй */
+const photo=async f=>{const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const s=Math.min(1,2400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}};
+const poster=async(title,word,ph)=>{if(ph)return own(ph,title,word);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=new Image;im.src='/img/robot.jpg';const ic=new Image;ic.src='/icon.svg';
 await Promise.all([im.decode(),ic.decode().catch(()=>{}),...['Өүэ','A'].map(s=>document.fonts.load('700 90px Geologica',s).catch(()=>{}))]);
 x.fillStyle='#ecd4a9';x.fillRect(0,0,W,H);const h=1130,w=h*im.naturalWidth/im.naturalHeight,l=600-w*.67,t=H-h;x.drawImage(im,l,t,w,h);const g=x.createLinearGradient(0,t,0,t+190);g.addColorStop(0,'#ecd4a9');g.addColorStop(1,'#ecd4a900');x.fillStyle=g;x.fillRect(0,t,W,190);
 x.fillStyle='#2a0f1c';x.textBaseline='alphabetic';if(ic.naturalWidth)x.drawImage(ic,72,190,70,70);x.font='700 38px Geologica,sans-serif';x.fillText('EGSHIGLEN SOUND',160,239);
 let z=112,L;do{x.font=`700 ${z}px Geologica,sans-serif`;L=lines(x,title,W-144);z-=6}while((L.length>3||L.some(s=>x.measureText(s).width>W-144))&&z>50);z+=6;L.forEach((s,i)=>x.fillText(s,72,330+z*.8+i*z*1.1));
 let y=330+L.length*z*1.1+50;x.fillStyle='#8c1a2c';let q=54,M;do{x.font=`700 ${q}px Geologica,sans-serif`;M=lines(x,word?'«'+word+'»':'Зөвхөн чамд зориулсан дуу',W-144);q-=4}while(M.length>3&&q>34);q+=4;M.forEach((s,i)=>x.fillText(s,72,y+i*q*1.25,W-144));
 x.fillStyle='#d9263c';x.beginPath();x.roundRect(W/2-270,H-170,540,84,42);x.fill();x.fillStyle='#fff';x.font='700 40px Geologica,sans-serif';x.textAlign='center';x.fillText('egshiglensound.com',W/2,H-114);return c};
-const make=async({url,title,word,file,step})=>{const r=await fetch(url);if(!r.ok)throw new Error('fetch');const raw=await r.arrayBuffer();step(5);
+const make=async({url,title,word,file,photo:ph,step})=>{const r=await fetch(url);if(!r.ok)throw new Error('fetch');const raw=await r.arrayBuffer();step(5);
 const a=await new OfflineAudioContext(2,1,SR).decodeAudioData(raw),L=a.getChannelData(0),R=a.numberOfChannels>1?a.getChannelData(1):L,N=a.length,sec=N/SR;step(10);
 const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget,fastStart:'in-memory',firstTimestampBehavior:'offset',video:{codec:'avc',width:W,height:H,frameRate:FPS},audio:{codec:'aac',numberOfChannels:2,sampleRate:SR}});let bad;const error=e=>{bad=bad||e},ok=()=>{if(bad)throw bad};
 const V=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error});V.configure(VC);
 let first=true;const A=aac((b,ts,du,ext)=>{mux.addAudioChunkRaw(b,'key',ts,du,first?{decoderConfig:{codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,description:ext}}:undefined);first=false});
-try{await A.init();const cv=await poster(title,word),n=Math.ceil(sec*FPS),us=1e6/FPS;let f=0,q=0;
+try{await A.init();const cv=await poster(title,word,ph),n=Math.ceil(sec*FPS),us=1e6/FPS;let f=0,q=0;
 for(let s=0;s<Math.ceil(sec);s++){for(;q<N&&q<(s+1)*SR;q+=FR){const d=new Float32Array(FR*2);for(let i=0,e=Math.min(FR,N-q);i<e;i++){d[i*2]=L[q+i];d[i*2+1]=R[q+i]}A.encode(d.buffer,q)}
 for(;f<n&&f<(s+1)*FPS;f++){const v=new VideoFrame(cv,{timestamp:Math.round(f*us),duration:Math.round(us)});V.encode(v,{keyFrame:f%50===0});v.close()}
 while(V.encodeQueueSize>10||A.size()>150){ok();A.ok();await wait(5)}ok();A.ok();if(s%4===0){step(10+Math.round(85*s/sec));await wait(0)}}
 await Promise.all([V.flush(),A.flush()]);ok();mux.finalize()}finally{A.close();if(V.state!=='closed')V.close()}
 step(100);return new File([mux.target.buffer],file,{type:'video/mp4'})};
-self.egVideo={can,make,poster}})();
+self.egVideo={can,make,poster,photo}})();
