@@ -79,7 +79,7 @@ $('to').textContent='Хэнд: '+(s.name||'…');$('disc').textContent=s.name?(s
 const need=()=>[[!s.who&&'Хэнд илгээхээ сонгоорой.',!s.name?.trim()&&'Нэрийг нь бичээрэй.'],[!s.why&&'Шалтгаанаа сонгоорой.'],[(s.story||'').trim().length<15&&'Дурсамжаа нэг өгүүлбэр ч болов бичээрэй.'],[!s.style&&'Хөгжмөө сонгоорой.',!s.voice&&'Хоолойгоо сонгоорой.',!s.tempo&&'Хэмнэлээ сонгоорой.'],[(s.phone||'').replace(/\D/g,'').length!==8&&'Утасны 8 оронтой дугаараа бичээрэй.',!s.adult&&'Үргэлжлүүлэхийн тулд зөвшөөрлөө тэмдэглээрэй.']][s.step].find(Boolean)||'';
 const go=n=>{s.step=n;$('err').textContent='';draw();F[n].querySelector('legend').focus({preventScroll:true});$('zahialga').scrollIntoView()};
 $('f').addEventListener('input',e=>{const t=e.target;s[t.type==='radio'?t.name:t.id]=t.type==='checkbox'?t.checked:t.value;$('err').textContent='';draw()});
-$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const m=need();$('err').textContent=m;if(m)return;if(s.step<4)return go(s.step+1);
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const test=sessionStorage.getItem('eg:code'),m=cfg.open===false&&!test?MSG.closed:need();$('err').textContent=m;if(m)return;if(s.step<4)return go(s.step+1);
 busy=true;draw();$('next').textContent='Үгийг нь бичиж байна…';try{const{phone,adult,step,...answers}=s;const r=await call({action:'start',answers,phone,adult,code:sessionStorage.getItem('eg:code')||undefined});location.hash='duu-'+r.id}catch(x){$('err').textContent=say(x)}busy=false;draw()});
 $('back').addEventListener('click',()=>go(s.step-1));
 let last='';
@@ -101,5 +101,5 @@ const wk=[v1,v2].some(x=>x&&x.status==='working');timer=setTimeout(()=>show(id),
 const again=()=>{const b=el('button','btn b','Шинэ дуу хийх');b.onclick=()=>{location.hash='zahialga'};return b};
 const route=()=>{const m=location.hash.match(/^#duu-([0-9a-f-]{36})$/);if(m){last='';show(m[1]);$('zahialga').scrollIntoView();try{localStorage.setItem('eg:last',m[1])}catch{}}else if(!$('order').hidden){clearTimeout(timer);$('order').hidden=true;$('qz').hidden=false;$('qh').textContent='Дуугаа хийлгэе';s={step:0};txt.forEach(k=>$(k).value='');$('f').reset();draw()}};
 addEventListener('hashchange',route);draw();
-call({action:'config'}).then(c=>{cfg=c;if(c.price)$('fp').textContent='Нэг дуу '+c.price+'. Сонсоод дараа нь төлнө.';$('fc').textContent=c.contact||'';if(!c.open&&!sessionStorage.getItem('eg:code'))$('err').textContent=MSG.closed}).catch(()=>{}).finally(route);
+call({action:'config'}).then(c=>{cfg=c;if(c.price)$('fp').textContent='Нэг дуу '+c.price+'. Сонсоод дараа нь төлнө.';$('fc').textContent=c.contact||'';if(!c.open)$('err').textContent=sessionStorage.getItem('eg:code')?'Туршилтын горим: сайт хаалттай, зөвхөн та захиалж байна.':MSG.closed}).catch(()=>{}).finally(route);
 }</script></body></html>
