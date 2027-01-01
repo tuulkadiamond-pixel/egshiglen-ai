@@ -32,14 +32,16 @@ x.fillStyle='#2a0f1c';x.textBaseline='alphabetic';if(ic.naturalWidth)x.drawImage
 let z=112,L;do{x.font=`700 ${z}px Geologica,sans-serif`;L=lines(x,title,W-144);z-=6}while((L.length>3||L.some(s=>x.measureText(s).width>W-144))&&z>50);z+=6;L.forEach((s,i)=>x.fillText(s,72,330+z*.8+i*z*1.1));
 let y=330+L.length*z*1.1+50;x.fillStyle='#8c1a2c';let q=54,M;do{x.font=`700 ${q}px Geologica,sans-serif`;M=lines(x,word?'«'+word+'»':'Зөвхөн чамд зориулсан дуу',W-144);q-=4}while(M.length>3&&q>34);q+=4;M.forEach((s,i)=>x.fillText(s,72,y+i*q*1.25,W-144));
 x.fillStyle='#d9263c';x.beginPath();x.roundRect(W/2-270,H-170,540,84,42);x.fill();x.fillStyle='#fff';x.font='700 40px Geologica,sans-serif';x.textAlign='center';x.fillText('egshiglensound.com',W/2,H-114);return c};
-const make=async({url,title,word,file,photo:ph,step})=>{const r=await fetch(url);if(!r.ok)throw new Error('fetch');const raw=await r.arrayBuffer();step(5);
+/* хэд хэдэн зураг: тус бүр SHOW секунд гарч, зөөлөн солигдоно, дуу дуустал дахин эргэнэ */
+const SHOW=6,FADE=4;
+const make=async({url,title,word,file,pics,step})=>{const r=await fetch(url);if(!r.ok)throw new Error('fetch');const raw=await r.arrayBuffer();step(5);
 const a=await new OfflineAudioContext(2,1,SR).decodeAudioData(raw),L=a.getChannelData(0),R=a.numberOfChannels>1?a.getChannelData(1):L,N=a.length,sec=N/SR;step(10);
 const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget,fastStart:'in-memory',firstTimestampBehavior:'offset',video:{codec:'avc',width:W,height:H,frameRate:FPS},audio:{codec:'aac',numberOfChannels:2,sampleRate:SR}});let bad;const error=e=>{bad=bad||e},ok=()=>{if(bad)throw bad};
 const V=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error});V.configure(VC);
 let first=true;const A=aac((b,ts,du,ext)=>{mux.addAudioChunkRaw(b,'key',ts,du,first?{decoderConfig:{codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,description:ext}}:undefined);first=false});
-try{await A.init();const cv=await poster(title,word,ph),n=Math.ceil(sec*FPS),us=1e6/FPS;let f=0,q=0;
+try{await A.init();const P=pics?.length?pics:[await poster(title,word)],S=SHOW*FPS;let cv=P[0],mx;if(P.length>1){cv=document.createElement('canvas');cv.width=W;cv.height=H;mx=cv.getContext('2d')}const n=Math.ceil(sec*FPS),us=1e6/FPS;let f=0,q=0;
 for(let s=0;s<Math.ceil(sec);s++){for(;q<N&&q<(s+1)*SR;q+=FR){const d=new Float32Array(FR*2);for(let i=0,e=Math.min(FR,N-q);i<e;i++){d[i*2]=L[q+i];d[i*2+1]=R[q+i]}A.encode(d.buffer,q)}
-for(;f<n&&f<(s+1)*FPS;f++){const v=new VideoFrame(cv,{timestamp:Math.round(f*us),duration:Math.round(us)});V.encode(v,{keyFrame:f%50===0});v.close()}
+for(;f<n&&f<(s+1)*FPS;f++){if(mx){const k=Math.floor(f/S),t=f%S;if(k&&t<FADE){mx.drawImage(P[(k-1)%P.length],0,0);mx.globalAlpha=(t+1)/FADE;mx.drawImage(P[k%P.length],0,0);mx.globalAlpha=1}else if(!t)mx.drawImage(P[k%P.length],0,0)}const v=new VideoFrame(cv,{timestamp:Math.round(f*us),duration:Math.round(us)});V.encode(v,{keyFrame:f%50===0});v.close()}
 while(V.encodeQueueSize>10||A.size()>150){ok();A.ok();await wait(5)}ok();A.ok();if(s%4===0){step(10+Math.round(85*s/sec));await wait(0)}}
 await Promise.all([V.flush(),A.flush()]);ok();mux.finalize()}finally{A.close();if(V.state!=='closed')V.close()}
 step(100);return new File([mux.target.buffer],file,{type:'video/mp4'})};
